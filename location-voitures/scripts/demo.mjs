@@ -6,12 +6,10 @@ if ((await c.query("select 1 from vehicules limit 1")).rowCount) {
   console.error("La base contient déjà des véhicules : rien n'a été ajouté."); process.exit(1);
 }
 const v = [
-  ["AA-101-ZZ","Renault","Clio","Evolution TCe 90","Citadine",2024,18400,"Essence","Manuelle",5,4200,80000],
-  ["AA-102-ZZ","Peugeot","208","Allure PureTech 100","Citadine",2023,26150,"Essence","Automatique",5,4600,80000],
-  ["AA-103-ZZ","Renault","Mégane E-Tech","Techno EV60","Berline",2024,12900,"Électrique","Automatique",5,6900,120000],
-  ["AA-104-ZZ","Peugeot","3008","GT Hybrid 136","SUV",2024,15300,"Hybride","Automatique",5,8400,150000],
-  ["AA-105-ZZ","Dacia","Jogger","Extreme 7 places","Familiale",2023,31800,"Essence","Manuelle",7,6200,100000],
-  ["AA-106-ZZ","Renault","Trafic","L1H1 Blue dCi 130","Utilitaire",2022,48700,"Diesel","Manuelle",3,7500,150000],
+  ["AA-101-ZZ","Mercedes-AMG","GLE 53","4MATIC+","SUV",2023,18400,"Essence","Automatique",5,29000,500000],
+  ["AA-102-ZZ","Audi","RS3","Sportback","Sportive",2024,11200,"Essence","Automatique",5,25000,400000],
+  ["AA-103-ZZ","Audi","RS6","Avant performance","Sportive",2024,14600,"Essence","Automatique",5,45000,800000],
+  ["AA-104-ZZ","Mercedes-AMG","A 45 S","4MATIC+","Sportive",2024,9800,"Essence","Automatique",5,24000,400000],
 ];
 for (const x of v) {
   const { rows } = await c.query(`insert into vehicules(immatriculation,marque,modele,version,categorie,annee,kilometrage,carburant,boite,places,tarif_jour_cents,caution_cents,ct_valide_jusquau)
@@ -27,4 +25,4 @@ for (const [k, val] of Object.entries({
   conditions_annulation: "TEXTE DE DÉMONSTRATION SANS VALEUR JURIDIQUE.",
 })) await c.query("insert into parametres values ($1,$2) on conflict (cle) do update set valeur=excluded.valeur", [k, val]);
 await c.end();
-console.log("6 véhicules fictifs ajoutés.");
+console.log("4 véhicules fictifs ajoutés.");
