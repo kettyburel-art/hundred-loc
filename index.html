@@ -147,8 +147,8 @@ const SP = { absent: ["Non transmis", ""], a_verifier: ["À vérifier", "ambre"]
 const etq = ([t, c]) => `<span class="etiq ${c}">${t}</span>`;
 const plaque = n => `<span class="plaque"><b>${h(n)}</b></span>`;
 
-const CLE = "demo-location-voitures-6";
-const FT = [["6 cylindres essence", 435, 32, 5, "Automatique", "Transmission intégrale 4MATIC+\nModes de conduite\nNavigation\nCaméra de recul"], ["5 cylindres essence", 400, 28, 4, "Automatique", "Transmission intégrale quattro\nModes de conduite\nNavigation\nCaméra de recul"],
+const CLE = "demo-location-voitures-7";
+const FT = [["6 cylindres essence", 435, 32, 5, "Automatique", "Transmission intégrale 4MATIC+\nModes de conduite\nNavigation\nCaméra de recul"], ["5 cylindres essence", 400, 28, 5, "Automatique", "Transmission intégrale quattro\nModes de conduite\nNavigation\nCaméra de recul"],
   ["V8 essence", 630, 58, 5, "Automatique", "Transmission intégrale quattro\nModes de conduite\nNavigation\nCaméra de recul"], ["4 cylindres essence", 421, 31, 5, "Automatique", "Transmission intégrale 4MATIC+\nModes de conduite\nNavigation\nCaméra de recul"]];
 const TEINTES = ["noir", "nuit", "graphite", "ivoire"];
 const paliers = v => [[3, Math.round(v.tarif * .9)], [7, Math.round(v.tarif * .8)]];
@@ -160,7 +160,7 @@ const nue = s => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
 const VUES = [["avant", "Avant"], ["profil", "Profil"], ["arriere", "Arrière"], ["habitacle", "Habitacle"], ["detail", "Détail"]];
 function depart0() {
   const a = auj();
-  const v = [["AA-101-ZZ", "Mercedes-AMG", "GLE 53", "4MATIC+", "SUV sportif", 2023, 18400, "Essence", "Automatique", 5, 290, 5000], ["AA-102-ZZ", "Audi", "RS3", "Berline", "Compacte sportive", 2024, 11200, "Essence", "Automatique", 5, 250, 4000],
+  const v = [["AA-101-ZZ", "Mercedes-AMG", "GLE 53", "4MATIC+", "SUV sportif", 2023, 18400, "Essence", "Automatique", 5, 290, 5000], ["AA-102-ZZ", "Audi", "RS3", "Sportback", "Compacte sportive", 2024, 11200, "Essence", "Automatique", 5, 250, 4000],
     ["AA-103-ZZ", "Audi", "RS6", "Avant performance", "Break sportif", 2024, 14600, "Essence", "Automatique", 5, 450, 8000], ["AA-104-ZZ", "Mercedes-AMG", "A 45 S", "4MATIC+", "Compacte sportive", 2024, 9800, "Essence", "Automatique", 5, 240, 4000]]
     .map((x, i) => Object.fromEntries(["immat", "marque", "modele", "version", "cat", "annee", "km", "carb", "boite", "places", "tarif", "caution"].map((k, j) => [k, x[j]]).concat([["id", "v" + (i + 1)], ["statut", "disponible"], ["assurance", plus(a, i === 2 ? 30 : 330)], ["kmj", 200], ["teinte", TEINTES[i]], ["charge", [1250, 950, 1900, 920][i]], ["desc", ["L'espace d'un grand SUV, le tempérament d'une AMG.", "Une compacte de 400 ch et son cinq cylindres, à l'aise partout.", "Un grand break familial animé par un V8 de 630 ch.", "La compacte signée AMG, vive et précise au quotidien."][i]], ...FT[i].map((y, j) => [["moteur", "din", "cv", "portes", "clim", "equip"][j], y])])));
   const c = [["c1", "Camille", "Essai", "absent"], ["c2", "Alix", "Exemple", "valide"], ["c3", "Sacha", "Modèle", "valide"], ["c4", "Noa", "Fictif", "a_verifier"], ["c5", "Lou", "Témoin", "valide"]].map(([id, prenom, nom, permis], i) => ({ id, prenom, nom, permis, tel: "06 00 00 00 0" + (i + 1), mail: prenom.toLowerCase() + "@exemple.fr", adr: (i + 1) + " rue de l'Exemple, 75000 Paris", ne: "0" + (i + 1) + "/05/199" + i + ", Paris", num: "PERMIS-FICTIF-" + (i + 1) }));

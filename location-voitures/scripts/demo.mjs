@@ -7,7 +7,7 @@ if ((await c.query("select 1 from vehicules limit 1")).rowCount) {
 }
 const v = [
   ["AA-101-ZZ","Mercedes-AMG","GLE 53","4MATIC+","SUV",2023,18400,"Essence","Automatique",5,29000,500000],
-  ["AA-102-ZZ","Audi","RS3","Berline","Sportive",2024,11200,"Essence","Automatique",5,25000,400000],
+  ["AA-102-ZZ","Audi","RS3","Sportback","Sportive",2024,11200,"Essence","Automatique",5,25000,400000],
   ["AA-103-ZZ","Audi","RS6","Avant performance","Sportive",2024,14600,"Essence","Automatique",5,45000,800000],
   ["AA-104-ZZ","Mercedes-AMG","A 45 S","4MATIC+","Sportive",2024,9800,"Essence","Automatique",5,24000,400000],
 ];
